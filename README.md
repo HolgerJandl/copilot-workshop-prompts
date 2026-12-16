@@ -369,11 +369,18 @@ Erstelle eine neue Folie mit Option A und B inklusive der Risikoauswirkung.
 
 ## Use Case B6: Eigene Agents bauen
 
+Zwei Beispiele für Agents mit festen Regeln aus einem Dokument: Agent 1 bewertet Daten aus einer Excel-Datei, Agent 2 kombiniert ein Regelwerk mit Fakten aus der Websuche.
+
+- [Agent 1: Audit Remediation Agent](#agent-1-audit-remediation-agent)
+- [Agent 2: Wettbewerbsradar](#agent-2-wettbewerbsradar)
+
+### Agent 1: Audit Remediation Agent
+
 In Use Case B4 hat Copilot in Excel die Findings analysiert und dabei eine eigene Priorisierung vorgeschlagen. Jetzt bauen wir einen Audit-Remediation-Agenten, der die Findings nach festen Regeln bewertet: nach der (fiktiven) Contoso Audit-Remediation-Richtlinie. Der Agent trennt, was aus dem Tracker stammt und welcher Abschnitt der Richtlinie gilt.
 
 **Beispieldateien zum Mitmachen:** [Audit_Remediation_Action_Tracker.xlsx](Audit_Remediation_Action_Tracker.xlsx) und [Contoso_Audit_Remediation_Richtlinie.docx](Contoso_Audit_Remediation_Richtlinie.docx) (fiktive Daten und Regeln). Herunterladen und in OneDrive speichern. Für den Agenten eine unveränderte Kopie des Trackers verwenden, nicht die in Use Case B4 bearbeitete Datei.
 
-### Schritt 1: Agenten anlegen
+#### Schritt 1: Agenten anlegen
 
 Wo: Copilot Chat, links "Agents", dann "Agent erstellen", Registerkarte "Konfigurieren"
 
@@ -456,11 +463,11 @@ Antwort: "Ja, Stufe 2 an den Remediation-Lenkungskreis.
 - Nicht prüfbar: Zieltermin, im Tracker nicht vorhanden"
 ```
 
-### Schritt 2: Wissen hinzufügen
+#### Schritt 2: Wissen hinzufügen
 
 Wo: im Agent Builder unter "Wissen" die Dateien Audit_Remediation_Action_Tracker.xlsx und Contoso_Audit_Remediation_Richtlinie.docx aus OneDrive auswählen. Die Websuche deaktivieren und nur die angegebenen Quellen verwenden, damit der Agent nur aus Tracker und Richtlinie antwortet. Mit dem Testen warten, bis beide Dateien fertig verarbeitet sind.
 
-### Schritt 3: Startprompts ergänzen und testen
+#### Schritt 3: Startprompts ergänzen und testen
 
 Diese Fragen als Startprompts eintragen und im Testbereich rechts ausprobieren:
 
@@ -490,9 +497,67 @@ Und einmal eine Frage, die der Tracker nicht beantworten kann. Der Agent sollte 
 Bis wann muss F-01 spätestens abgeschlossen sein?
 ```
 
-### Schritt 4: Mit Copilot in Excel vergleichen
+#### Schritt 4: Mit Copilot in Excel vergleichen
 
 Stellen Sie die Frage zur Kapazität auch Copilot in Excel. Achten Sie darauf, ob F-03 oder F-04 zuerst bearbeitet wird, und warum.
+
+### Agent 2: Wettbewerbsradar
+
+Strategie- und M&A-Teams stellen immer wieder dieselben drei Fragen: Wie ist ein Wettbewerber aufgestellt? Was kauft er zu? Was bedeutet das für uns? Allgemeine Fakten über Wettbewerber liefert Copilot auch ohne Agent. Der Vergleich mit dem eigenen Unternehmen gelingt aber erst, wenn der Agent das eigene Profil und die eigenen Bewertungsregeln kennt. Diese stehen im (fiktiven) Contoso Suchprofil Akquisitionen und Wettbewerb, die Fakten kommen aus der Websuche.
+
+**Beispieldatei zum Mitmachen:** [Contoso_Suchprofil_Akquisitionen.docx](Contoso_Suchprofil_Akquisitionen.docx) (fiktives Unternehmen, fiktive Regeln). Herunterladen und in OneDrive speichern.
+
+#### Schritt 1: Agenten beschreiben
+
+Wo: Copilot Chat, links "Agents", dann "Agent erstellen", Registerkarte "Beschreiben"
+
+```text
+Erstelle einen Agenten namens „Wettbewerbsradar“ für unser Strategie- und M&A-Team. Er erstellt Wettbewerber-Steckbriefe, vergleicht Wettbewerber mit unserer eigenen Aufstellung, beobachtet Übernahmen im Wettbewerb und prüft Zielunternehmen gegen unser Suchprofil. Regeln, Kriterien und unser Eigenprofil stehen in der Datei Contoso_Suchprofil_Akquisitionen.docx, die Fakten über andere Unternehmen kommen aus der Websuche. Übernimm diese Regeln in die Anweisungen:
+- Contoso-Status laut Abschnitt 11: S1 Lücke, S2 teilweise, S3 Lücke. Vergleiche nach Abschnitt 12.2 mit den Stufen „Vorsprung Wettbewerber“, „Direkter Wettbewerb“, „Keine Überschneidung“ oder „Nicht belegt“, keine eigenen Skalen.
+- Erstscreening streng nach Muss- und Kann-Kriterien (Abschnitte 3 und 4) und Kategorie A, B, C oder „Offen“ (Abschnitt 6). „Nicht belegt“ zählt nicht als erfüllt.
+- Umsatz und Mitarbeitende nur aus dem Geschäftsbericht oder der Ergebnismeldung des Unternehmens selbst, in Originalwährung, nie umgerechnet. Beraterseiten nur für Marktzahlen, gekennzeichnet als „Beraterangabe“.
+- Immer das zuletzt angekündigte Strategieprogramm prüfen.
+- Bei Übernahmen zählt das Datum laut Meldungstext; „Vereinbarung“ und „abgeschlossen“ unterscheiden.
+- Jede Tatsache mit Quelle als Link und Datum, fehlende Angaben als „nicht öffentlich belegt“. Fakten, Bewertung nach Suchprofil und Einschätzung klar trennen.
+- Keine vertraulichen Informationen, keine internen Projektnamen in der Websuche.
+Lege keinen zusätzlichen Skill an. Er antwortet auf Deutsch, knapp und mit Tabellen.
+```
+
+Danach in der Registerkarte "Konfigurieren" kurz prüfen, ob die Regeln in den Anweisungen stehen und ob unter "Agents und Fähigkeiten" ein automatisch erzeugter Skill hängt.
+
+#### Schritt 2: Wissen hinzufügen
+
+Wo: Registerkarte "Konfigurieren", Bereich "Wissen"
+
+- Die Datei Contoso_Suchprofil_Akquisitionen.docx aus OneDrive auswählen. Mit dem Testen warten, bis sie fertig verarbeitet ist.
+- Zwei Branchenquellen als Website eintragen (Seiten eines M&A-Beraters, also Eigenangaben):
+  - `https://aventis-advisors.com/tic-company-valuations/`
+  - `https://aventis-advisors.com/ma-in-ticc-industry/`
+- Websuche einschalten, Outlook und Teams ausschalten.
+
+#### Schritt 3: Testen
+
+Die drei Prompts im selben Chat nacheinander stellen. Prompt 3 baut auf den Ergebnissen von Prompt 2 auf.
+
+Wettbewerbsanalyse:
+
+```text
+Wie positionieren sich SGS und Bureau Veritas in unseren Suchfeldern im Vergleich zu Contoso? Bitte als Matrix.
+```
+
+M&A-Beobachtung:
+
+```text
+Welche Transaktionen hat Bureau Veritas in den letzten zwölf Monaten gemeldet, und welche strategische Stoßrichtung lässt sich daraus ableiten?
+```
+
+M&A-Screening:
+
+```text
+Spiegele Lotusworks an unserem Suchprofil: Welche Ergebniskategorie ergäbe unser Erstscreening, und welche Kriterien sind offen?
+```
+
+Worauf achten: Jede Tatsache braucht eine Quelle. Was nicht belegt ist, zählt nicht als erfüllt. Die Ergebnisse können von Lauf zu Lauf abweichen, weil die Websuche andere Quellen findet. Ein Erstscreening ersetzt keine Due Diligence.
 
 Für Ihren eigenen Agenten nutzen Sie die [Copilot-Werkstatt mit dem Reise-Assistenten](#nachmittag-copilot-werkstatt-mit-dem-reise-assistenten) und die [Vorlage für Ihren eigenen Assistenten](#ihr-eigener-assistent-vorlage-zum-anpassen).
 
